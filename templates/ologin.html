@@ -1,0 +1,36 @@
+{% include 'header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        fieldset{
+        width : 300px ;
+
+        }
+    </style>
+</head>
+<body>
+<center>
+    <form action="{% url 'after' %}" method="post">
+        {% csrf_token %}
+        <fieldset>
+            <table>
+                <tr>
+                    <td>Opr Id &emsp;</td>
+                    <td><input type="text" name="oid" required></td>
+                </tr>
+                <tr>
+                    <td>Password &emsp;</td>
+                    <td><input type="password" name="pwd" required></td>
+                </tr>
+                <tr>
+                    <th colspan="2"><br><input type="submit" name="sbt" value="Login"></th>
+                </tr>
+            </table>
+            <h4>{{ res1 }}</h4>
+        </fieldset>
+    </form>
+</center>
+</body>
+</html>
+{% include 'footer.html' %}

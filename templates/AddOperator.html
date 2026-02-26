@@ -1,0 +1,43 @@
+{% include 'header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        fieldset{
+        width : 350px ;
+        }
+    </style>
+</head>
+<body>
+<center>
+    <form action="{% url 'save_Opr' %}" method="post">
+        {% csrf_token %}
+        <fieldset>
+            <table>
+                <tr>
+                    <td>Operator Id &emsp;</td>
+                    <td><input type="text" name="oid" required></td>
+                </tr>
+                <tr>
+                    <td>Name &emsp;</td>
+                    <td><input type="text" name="oname" required></td>
+                </tr>
+                <tr>
+                    <td>Password &emsp;</td>
+                    <td><input type="password" name="pwd" required></td>
+                </tr>
+                <tr>
+                    <td>Confirm Password &emsp;</td>
+                    <td><input type="password" name="cnfpwd" required></td>
+                </tr>
+                <tr>
+                    <th colspan="2"><br><input type="submit" name="sbt" value="Add_Opr"></th>
+                </tr>
+            </table>
+            <h4>{{ res }}</h4>
+        </fieldset>
+    </form>
+</center>
+</body>
+</html>
+{% include 'footer.html' %}

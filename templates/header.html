@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h1 {
+        color : blue ;
+        font-size : 60px ;
+        position : relative ;
+        right : 50px ;
+        text-decoration-line : underline;
+        }
+        div{
+        position : absolute ;
+        left : 600px ;
+        top : 100px;
+        font-size : 20px ;
+        }
+
+    </style>
+</head>
+<body bgcolor="#0CE3F1">
+<h1 align="center">Chemist</h1>
+<div align="center">WareHouse</div>
+
+
+<hr>
+<h2 align="center">
+    <a href="{% url 'home' %}">Home</a>&emsp;
+<!--    <a href="{% url 'register' %}">Register</a>&emsp;-->
+    <a href="{% url 'O_login' %}">O_Login</a>&emsp;
+    <a href="{% url 'C_login' %}">C_Login</a>&emsp;
+<!--    <a href="{% url 'Add_Opr' %}">Add_Opr</a>&emsp;-->
+</h2>
+<hr>
+
+</body>
+</html>

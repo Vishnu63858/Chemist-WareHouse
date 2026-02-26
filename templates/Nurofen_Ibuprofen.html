@@ -1,0 +1,36 @@
+{% include 'header.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        img {
+        height : 250px ;
+        width : 250px ;
+        }
+        h6 {
+        font-size : 0px ;
+
+        }
+    </style>
+</head>
+<body>
+<center>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td><img src="{% static 'images/Nurofen Ibuprofen.jpg' %}">&emsp;&emsp;</td>
+                <td>
+                    <h2>Nurofen Zavance Fast<br> Pain Relief Caplets 256mg<br>Ibuprofen 96 Pack</h2>
+                    <h3>Rs.{{ Cost }}</h3>
+                    <h6>{{ Mid }}</h6>
+                    <h2><input type="submit" name="sbt" value="Buy Now" formaction="{% url 'buy' Mid %}" formnovalidate></h2><br>
+                </td>
+            </tr>
+        </table>
+    </form>
+</center>
+</body>
+</html>
+{% include 'footer.html' %}

@@ -1,0 +1,37 @@
+{% include 'header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+</head>
+<body>
+<center>
+    <h2>All Medicine Details</h2>
+<form action="{% url 'insert' %}" method="post">
+    {% csrf_token %}
+    <table border="1">
+        <tr>
+            <th>Med Id </th>
+            <th>Med Name</th>
+            <th>Cost</th>
+            <th>Availability</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        {% for i in res %}
+            <tr>
+                <td>{{ i.Medicine_Id }}</td>
+                <td>{{ i.Med_Name }}</td>
+                <td>{{ i.Cost }}</td>
+                <td>{{ i.Availability }}</td>
+                <td><input type="submit" name="sbt2" value="Update" formaction="{% url 'update' i.Medicine_Id %}" formnovalidate></td>
+                <td><input type="submit" name="sbt1" value="Delete" formaction="{% url 'delete' i.Medicine_Id %}" formnovalidate></td>
+            </tr>
+        {% endfor %}
+    </table><br>
+    <input type="submit" name="sbt" value="Add_Medicine" >
+</form>
+</center>
+</body>
+</html>
+{% include 'footer.html' %}

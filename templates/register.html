@@ -1,0 +1,91 @@
+{% include 'header3.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+    form{
+    position : relative ;
+    top : 200px ;
+    left : 200px ;
+
+    }
+    input {
+    font-size: 17px ;
+
+    }
+    img{
+    position : absolute ;
+    right : 800px ;
+    top : 230px ;
+    color : blue;
+    }
+
+
+    h1{
+    position : absolute ;
+    left : 200px ;
+    top : 100px ;
+    font-size : 45px ;
+
+    }
+    fieldset {
+    height : 200px ;
+    width : 300px ;
+    }
+
+    .link {
+        position : absolute ;
+        right : -190px ;
+        font-size : 40px ;
+    }
+</style>
+</head>
+<body>
+<center>
+
+    
+    <form action="{% url 'save_User' %}" method="post">
+        {% csrf_token %}
+        <fieldset>
+
+            <table>
+                <tr>
+<!--                    <td>Phone No &emsp;</td>-->
+                    <td><input type="text" name="phno" required placeholder="Enter Phone No"><br><br></td>
+                </tr>
+                <tr>
+<!--                    <td>Password &emsp;</td>-->
+                    <td><input type="password" name="pwd" placeholder="Enter Password" required></td>
+                </tr>
+                <tr>
+                    <th colspan="2"><br><input type="submit" name="sbt" value="Register"></th>
+                </tr>
+                <tr>
+                    <td><br> Already Have Account &nbsp;
+                    <input type="submit" name="sbt1" value="Login" formaction="{% url 'login' %}" formnovalidate> </td>
+                </tr>
+
+            </table>
+            <h4>{{ res }}</h4>
+        </fieldset>
+    </form>
+
+    <table>
+        <tr>
+            <th><h1 align="left">Chemist<br>&emsp;&emsp;WareHouse</h1></th>
+        </tr>
+        <tr>
+            <th>
+                <img src="{% static 'images/chemistwithoutbg.png' %}">
+            </th>
+        </tr>
+        <tr>
+            <th><h1 class="link">Register Here</h1></th>
+        </tr>
+    </table>
+
+</center>
+</body>
+</html>
+<!--{% include 'footer.html' %}-->

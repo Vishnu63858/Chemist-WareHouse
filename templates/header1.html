@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h1 {
+        color : blue ;
+        font-size : 60px ;
+        position : relative ;
+        right : 50px ;
+        text-decoration-line : underline;
+        }
+        div{
+        position : absolute ;
+        left : 600px ;
+        top : 100px;
+        font-size : 20px ;
+        }
+
+                .link {
+            position: relative;
+            display: inline-block;
+        }
+
+        .link::after,
+        .link::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #E70733, #0715E7);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .link::after {
+            top: 0;
+            right: 0;
+            transform-origin: right;
+        }
+
+        .link::before {
+            left: 0;
+            bottom: 0;
+            transform-origin: left;
+        }
+
+        .link:hover::after,
+        .link:hover::before {
+            width: 100%;
+        }
+
+
+    </style>
+</head>
+<body bgcolor="#07CFE7">
+<h1 align="center">Chemist</h1>
+<div align="center">WareHouse</div>
+
+
+<hr>
+<center>
+<nav>
+    <ul>
+        <li class="link"><h2><a href="{% url 'home' %}">Home</a></h2></li>&emsp;&emsp;
+        <li class="link"><h2><a href="{% url 'register' %}">Register</a></h2></li>&emsp;&emsp;
+        <li class="link"><h2><a href="{% url 'login' %}">Login</a></h2></li>
+
+    </ul>
+</nav>
+</center>
+
+</body>
+</html>

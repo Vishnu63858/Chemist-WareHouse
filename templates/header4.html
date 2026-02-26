@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .link {
+            position: relative;
+            display: inline-block;
+        }
+
+        .link::after,
+        .link::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #04faa8, #edeff1);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .link::after {
+            top: 0;
+            right: 0;
+            transform-origin: right;
+        }
+
+        .link::before {
+            left: 0;
+            bottom: 0;
+            transform-origin: left;
+        }
+
+        .link:hover::after,
+        .link:hover::before {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+<nav>
+    <ul>
+        <li class="link"><a href="{% url 'home' %}">Home</a></li>
+        <li class="link"><a href="{% url 'register' %}">Register</a></li>
+        <li class="link"><a href="{% url 'O_login' %}">O_Login</a></li>
+        <li class="link"><a href="{% url 'C_login' %}">C_Login</a></li>
+        <li class="link"><a href="{% url 'Add_Opr' %}">Add_Operator</a></li>
+    </ul>
+</nav>
+</body>
+</html>

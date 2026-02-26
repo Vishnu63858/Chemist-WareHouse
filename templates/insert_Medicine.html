@@ -1,0 +1,47 @@
+{% include 'header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        fieldset{
+        width : 300px ;
+
+        }
+    </style>
+</head>
+<body>
+<center>
+<form action="{% url 'save_Med' %}" method="post">
+    <h3 align="center">Insert Medicine Here </h3>
+    {% csrf_token %}
+    <fieldset>
+        <table>
+            <tr>
+                <td>M_id &emsp;</td>
+                <td><input type="text" name="mid" required></td>
+            </tr>
+            <tr>
+                <td>M_Name &emsp;</td>
+                <td><input type="text" name="mname" required></td>
+            </tr>
+            <tr>
+                <td>Cost &emsp;</td>
+                <td><input type="text" name="mcost" required></td>
+            </tr>
+            <tr>
+                <td>Availability &emsp;</td>
+                <td><input type="text" name="mav"></td>
+            </tr>
+            <tr>
+                <th colspan="2"><input type="submit" name="sbt" value="Insert"></th>
+            </tr>
+        </table>
+        {{ res }}
+        <h3 align="center"><input type="submit" name="sbt1" value="Medicines Details" formaction="{% url 'm_details' %}" formnovalidate></h3>
+
+    </fieldset>
+</form>
+</center>
+</body>
+</html>
+{% include 'footer.html' %}
